@@ -1,0 +1,32 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>netstandard2.0;net8.0</TargetFrameworks>
+    <LangVersion>12</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>LlmExtract</RootNamespace>
+
+    <!-- NuGet metadata -->
+    <PackageId>LlmExtract</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>Naveen Kumar Baskaran</Authors>
+    <Description>Reliably extract and deserialize JSON from raw LLM text responses. Handles markdown code fences, preamble text, trailing explanations, and minor JSON syntax issues. Works with any LLM provider. Zero dependencies.</Description>
+    <PackageTags>llm;openai;anthropic;json;extraction;ai;structured-output;gpt;claude;parsing;dotnet</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/naveenkumarbaskaran/LlmExtract</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/naveenkumarbaskaran/LlmExtract</RepositoryUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <!-- netstandard2.0 needs System.Text.Json -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <PackageReference Include="System.Text.Json" Version="8.0.5" />
+  </ItemGroup>
+
+</Project>
